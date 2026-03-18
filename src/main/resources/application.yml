@@ -1,0 +1,44 @@
+spring:
+  application:
+    name: server-monitor
+
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/servermonitor}
+    username: ${DATABASE_USER:servermonitor}
+    password: ${DATABASE_PASSWORD:servermonitor}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+server:
+  port: ${PORT:8080}
+
+server-monitor:
+  rate-limit:
+    requests-per-minute: ${RATE_LIMIT_RPM:120}
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+
+logging:
+  level:
+    lk.chamod.servermonitor: INFO
+    org.hibernate.SQL: WARN
